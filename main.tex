@@ -1,0 +1,545 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array,longtable}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\Ab}{\mathfrak A}
+\newcommand{\Zb}{\mathfrak B}
+\newcommand{\Int}{V_n^{\circ}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\hol}{hol}
+\DeclareMathOperator{\Stab}{Stab}
+
+\title[Equilibrium states of quantum double models]{Equilibrium states of Kitaev's quantum double models: uniqueness and anyon statistics}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+
+\subjclass[2020]{Primary 82B10; Secondary 46L60, 81R15, 81P73}
+\keywords{Quantum double model, KMS states, non-abelian anyons, $C^*$-diagonal}
+
+\pagestyle{plain}
+\begin{document}
+
+\begin{abstract}
+Kitaev's quantum double model of a finite group $G$ is a commuting projector Hamiltonian on the square lattice whose excitations are anyons. We prove that it has exactly one Kubo--Martin--Schwinger (KMS) state at every inverse temperature $\beta\in[0,\infty)$, with exponential decay of correlations; for abelian $G$ uniqueness is a theorem of Polo Ojito and Prodan. The proof is short and allows arbitrary bounded energies for the charges and fluxes, varying from site to site. For Kitaev's Hamiltonian we give a closed formula for the probability that the total anyon charge in a square is of a given type, with its limit and an error exponentially small in the area. We write out the predictions for the symmetric group on three letters, whose anyons have been prepared on a quantum processor, and construct a $C^*$-diagonal containing all vertex charges and plaquette fluxes.
+\end{abstract}
+
+\maketitle
+\enlargethispage{3pt}
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{def:G}Kitaev's quantum double model \cite{Kitaev} puts a copy of the group algebra $\C[G]$ on every edge of the square lattice, where $G$ is a finite group, and sums one commuting projector for every vertex and every plaquette. \phantomsection\label{def:anyon}Its excitations are anyons, labelled by the irreducible representations $a=(C,\pi)$ of the Drinfeld double $D(G)$ of the group \cite{DPR,Kitaev}: here $C$ is a conjugacy class of $G$ and $\pi$ is an irreducible representation of the centraliser $Z(c)$ of a chosen element $c\in C$. The number $d_a=|C|\dim\pi$ is the quantum dimension of $a$, and $\sum_ad_a^2=|G|^2$. When $G$ is not abelian the anyons are non-abelian.
+
+At zero temperature the infinite system has more than one ground state. There is a single frustration-free one, as follows from the theorem of Cui et al.\ on finite regions \cite{CuiEtAl}, and others carry an excitation. For abelian $G$ all ground states are known \cite{CNN}, and for general $G$ families of them and the corresponding superselection sectors have been constructed \cite{Hamdan,BHNV}. At positive temperature one asks for the KMS states. For the toric code, $G=\Z/2\Z$, the question goes back to Alicki, Fannes and Horodecki \cite{AFH07}, who showed, through the one-dimensional Ising model, that it has a single equilibrium state at every temperature. Polo Ojito and Prodan \cite{POP} proved that there is exactly one KMS state for every finite abelian group and every $\beta\in[0,\infty)$, and described the non-abelian case as under investigation. For every finite group, the Davies generator of the model has a spectral gap bounded below uniformly in the system size \cite{LPP23}, and its Gibbs states satisfy a mixing condition \cite{LPP25}; see \cite{AFH09,KLT} for the thermal instability of the abelian models. For every sum of commuting local terms in two dimensions, Hastings proved that the thermal state at positive temperature is not topologically ordered, in a sense defined through local quantum circuits \cite{Has11}. Those results concern chosen finite-volume Gibbs states and do not by themselves decide how many KMS states the infinite system has. At high temperature, that is for small $\beta$, uniqueness holds for every finite group by the general theorem for quantum lattice systems \cite[Proposition 6.2.45]{BR}; the content here is uniqueness at every temperature, and we are not aware of an earlier proof of that for a non-abelian group.
+
+We prove that the KMS state is unique for every finite group, and that the statistics of the anyons in it can be written down exactly. \phantomsection\label{def:terms}Uniqueness does not need the particular energies of Kitaev's Hamiltonian. Let $U_v(g)$ be the gauge transformation by $g\in G$ at the vertex $v$ (Section~\ref{sec:model}). Give every vertex $v$ a hermitian operator $h_v$ in the centre of the algebra spanned by the $U_v(g)$, and every plaquette $p$ a real class function $f_p$ on $G$, and let $h_p$ be the multiplication operator by $f_p$ of the holonomy around $p$. All these operators commute. In other words each charge type at each vertex and each flux type at each plaquette has its own energy. We assume that two energies at the same site differ by at most a constant $J$, the same for all sites. Kitaev's Hamiltonian is the case $h_v=1-A_v$ and $h_p=1-B_p$, with $J=1$. \phantomsection\label{def:box}The box $B_n$ has vertices $\{-n,\dots,n\}^2$. Let $H_n$ be the sum of the $h_v$ at its interior vertices and of the $h_p$ inside it, and let $\rho_n(X)=\Tr(e^{-\beta H_n}X)/\Tr(e^{-\beta H_n})$.
+
+\begin{theorem}\label{thm:unique}
+For every finite group $G$, all operators $h_v$ and $h_p$ of this kind and every $\beta\in[0,\infty)$ there is exactly one $\beta$-KMS state $\varphi_\beta$. If $X$ acts on the edges of $B_m$, where $m\ge1$, then $\varphi_\beta(X)=\rho_n(X)$ for every $n\ge m$. If moreover $n>m$ and $Y$ acts on finitely many edges which do not belong to $B_n$, then
+\[
+\bigl|\varphi_\beta(XY)-\varphi_\beta(X)\,\varphi_\beta(Y)\bigr|\le8\,\norm X\,\norm Y\,\bigl(1-e^{-6\beta J}\bigr)^{n-m-1},
+\]
+where $0^0=1$.
+\end{theorem}
+
+In words, at every temperature there is one equilibrium state and no second phase, and its correlations decay exponentially with a rate that does not depend on the group. No limit is needed to compute it, since a box with free boundary already has the expectations of the infinite system. In the rest of this introduction, apart from Theorem~\ref{thm:diagonal}, the Hamiltonian is Kitaev's.
+
+For each type $a$ and $n\ge1$ there is a projection $z_a$, built from the edge variables and gauge transformations along the boundary of $B_n$, onto the states in which the total charge inside $B_n$ is of type $a$. It has the form of Kitaev's closed ribbon projections \cite{Kitaev,BMD,BHNV}; see \eqref{eq:za}. Put\phantomsection\label{def:qr}
+\[
+q=e^{-\beta},\qquad r=\frac{1-q}{1+(|G|-1)q}\in[0,1),\qquad N=4n^2,\qquad M=(2n-1)^2,
+\]
+so that $N$ is the number of plaquettes and $M$ the number of interior vertices of $B_n$. Let $\nu=r\,\delta_1+(1-r)\,u$, where $u$ is the uniform probability on $G$, and let $Z(k)$ be the centraliser of $k\in G$.
+
+\begin{theorem}\label{thm:statistics}
+For every $a=(C,\pi)$ and every $n\ge1$, with $c$ the chosen element of $C$,
+\begin{equation}\label{eq:statistics}
+\varphi_\beta(z_a)=\frac{|C|\dim\pi}{|Z(c)|}\sum_{k\in Z(c)}\chi_\pi(k^{-1})\,\lambda_n(k)\Bigl(r^{N}\,1[c=1]+\frac{\nu(Z(k))^{N}-r^{N}}{|Z(k)|}\Bigr),
+\end{equation}
+where $\chi_\pi$ is the character of $\pi$, $\lambda_n(1)=1$ and $\lambda_n(k)=r^{M}$ for $k\ne1$. Consequently $\varphi_\beta(z_a)\to d_a^2/|G|^2$ as $n\to\infty$, with an error $O(r^M)$.
+\end{theorem}
+
+\phantomsection\label{def:toric}For example, let $G=\Z/2\Z$, the toric code. Then $r=\tanh(\beta/2)$, a type is a pair $(c,\chi)$ of an element and a character of $G$, and \eqref{eq:statistics} reads
+\[
+\varphi_\beta(z_{(c,\chi)})=\tfrac14\,(1+\epsilon_c\,r^{N})(1+\epsilon_\chi\,r^{M}),
+\]
+where $\epsilon_c$ and $\epsilon_\chi$ equal $1$ if $c$, respectively $\chi$, is trivial and $-1$ if not. The two factors are the laws of the parity of the number of fluxes among $N$ plaquettes and of charges among $M$ vertices.
+
+For Kitaev's Hamiltonian much more is true than uniqueness needs: the type of the total charge of a large box is independent of what happens in a small box inside it, up to an error exponentially small in the area between them.
+
+\begin{theorem}\label{thm:sector}
+Let $1\le m<n$ and let $X$ act on the edges of $B_m$. Then
+\[
+\Bigl|\rho_n(z_aX)-\frac{d_a^2}{|G|^2}\,\varphi_\beta(X)\Bigr|
+\le2(\dim\pi)^2\,\norm X\,r^{(2n-1)^2-(2m-1)^2}.
+\]
+\end{theorem}
+
+The exponent is the number of interior vertices of $B_n$ which are not interior vertices of $B_m$. The proof of Theorem~\ref{thm:unique} rests on a simpler fact. A KMS state, restricted to the observables of $B_n$ that commute with everything on its boundary, is a mixture of finitely many Gibbs states, one for each type $a$ (Section~\ref{sec:boxes}). The type of $B_n$ can be changed into any other by acting on two edges, one on the boundary of $B_n$ and one going from it into the box (Lemma~\ref{lem:reset}), and acting on two edges changes the energy by a bounded amount. So whatever the type of $B_{n+1}$ is, every type of $B_n$ has a probability bounded below uniformly in $n$, and after many layers nothing is remembered. For Theorem~\ref{thm:sector} one needs the expansion of $e^{-\beta H_n}$ in Section~\ref{sec:gibbs}. The flux through the boundary is a product of the fluxes of the $N$ plaquettes, which are independent, and such a product forgets any few of its factors. The rest of $a$ is read by gauge transformations on the boundary, and in a trace such a transformation has to be compensated at every vertex that it can reach, at a cost $r<1$ per vertex.
+
+For abelian $G$ the vertex and plaquette operators generate a maximal abelian subalgebra, and a KMS state is given by a measure on its spectrum \cite{POP}. For non-abelian $G$ they do not, since a gauge transformation at a vertex commutes with every charge and every flux. We choose no basis for these internal degrees of freedom and use instead all observables of a box that commute with the data on its boundary. Algebras attached to the boundary of a region of this model are studied in \cite{Chuah} within the framework of local topological order \cite{JNPW}. The same boxes give a diagonal. Polo Ojito and Prodan showed that the vertex and plaquette operators generate a $C^*$-diagonal of the quasi-local algebra $\A$, first for the toric code \cite{POPtoric} and then for every finite abelian group \cite{POP}.
+
+\begin{theorem}\label{thm:diagonal}
+For every finite group $G$ there is a $C^*$-diagonal $\D\subset\A$, the closure of an increasing union of abelian algebras of finite boxes, which contains all vertex charges and all plaquette fluxes, is fixed pointwise by the dynamics, and is conjugate by an automorphism of $\A$ to the product diagonal. The charges and fluxes generate $\D$ if and only if $G$ is abelian.
+\end{theorem}
+
+For non-abelian $G$ the diagonal $\D$ cannot be generated by commuting operators with supports of bounded size: such generators would give a maximal abelian subalgebra of the kind excluded by \cite[Theorem 1.1]{Refine}. Theorem~\ref{thm:diagonal} also shows that, without a restriction on supports, a $C^*$-diagonal of $\A$ can contain all the checks $A_v$ and $B_p$, a question left open in \cite[Section 6]{Refine}.
+
+Theorem~\ref{thm:unique} is proved in Section~\ref{sec:unique}, and the other theorems in Appendix~\ref{sec:proofs}. Sections~\ref{sec:model} and~\ref{sec:boxes} set up the model and the sectors of a box, Section~\ref{sec:gibbs} treats Kitaev's Hamiltonian, Section~\ref{sec:experiment} gives the predictions for $S_3$, Section~\ref{sec:diagonal} the diagonal, and Section~\ref{sec:open} lists open problems. The symbols are listed in the \hyperref[sec:notation]{table of notation} at the end.
+
+\section{The model}\label{sec:model}
+
+\phantomsection\label{def:lattice}The vertices are the points of $\Z^2$, the edges join nearest neighbours and point to the right or upwards, and the plaquettes are the unit squares. Each edge $e$ carries the space $\ell^2(G)$ with basis $\{|g\rangle\}_{g\in G}$, and $\A$ is the quasi-local algebra of these matrix algebras. \phantomsection\label{def:gauge}A configuration $x$ assigns $x_e\in G$ to every edge. A map $\gamma$ from the vertices to $G$ which equals $1$ outside a finite set acts on configurations by
+\[
+(\gamma x)_e=\gamma_{t(e)}\,x_e\,\gamma_{s(e)}^{-1},
+\]
+where $s(e)$ and $t(e)$ are the initial and final vertex of $e$, and we write $U_\gamma|x\rangle=|\gamma x\rangle$. If $\gamma$ equals $g$ at the vertex $v$ and $1$ elsewhere we write $U_v(g)$. \phantomsection\label{def:hol}For a path $\ell$ from $v_0$ to $v_1$ through the edges $e_1,\dots,e_j$ the holonomy is $\hol_\ell(x)=x_{e_j}^{\pm1}\cdots x_{e_1}^{\pm1}$, with exponent $-1$ when the edge is traversed against its orientation. It satisfies
+\begin{equation}\label{eq:gauge}
+\hol_\ell(\gamma x)=\gamma_{v_1}\,\hol_\ell(x)\,\gamma_{v_0}^{-1}.
+\end{equation}
+For a closed path the conjugacy class of the holonomy does not depend on the starting point. \phantomsection\label{def:partial}The boundary $\partial p$ of a plaquette is read counterclockwise. Put\phantomsection\label{def:AB}
+\[
+A_v=\frac1{|G|}\sum_{g\in G}U_v(g),\qquad B_p|x\rangle=1\bigl[\hol_{\partial p}(x)=1\bigr]\,|x\rangle .
+\]
+These are commuting projections, and the terms $h_v$ and $h_p$ of the introduction commute with them and with each other. Adding a constant to a term changes neither the dynamics nor $\rho_n$, so we take $0\le h_v\le J$ and $0\le h_p\le J$. \phantomsection\label{def:alpha}The dynamics is $\alpha_t(X)=\lim_\Lambda e^{itH_\Lambda}Xe^{-itH_\Lambda}$, where $H_\Lambda$ is the sum of $h_v$ and $h_p$ over the vertices and plaquettes of a finite region $\Lambda$; for local $X$ the right side does not depend on $\Lambda$ once $\Lambda$ is large. A state $\varphi$ of $\A$ is a $\beta$-KMS state if $\varphi(X\alpha_{i\beta}(Y))=\varphi(YX)$ for all local $X$ and $Y$ \cite[Section 5.3]{BR}. \phantomsection\label{def:charge}The \emph{charges} at $v$ are the operators $\sum_g\theta(g)U_v(g)$ with $\theta$ a central element of $\C[G]$, and the \emph{fluxes} at $p$ are the multiplication operators by $f(\hol_{\partial p}(x))$ with $f$ a class function on $G$.
+
+\phantomsection\label{def:sets}For $n\ge1$ let $E_n$ be the set of edges of $B_n$, $P_n$ the set of its plaquettes, $\partial V_n$ and $\partial E_n$ the vertices and edges on its boundary, and $\Int$ the set of its interior vertices. Let $\M_n$ be the algebra of all operators on $\ell^2(G^{E_n})$, viewed as a subalgebra of $\A$. We write $\Tr$ for the trace and $\norm{\cdot}$ for the operator norm. Then
+\[
+H_n=\sum_{v\in\Int}h_v+\sum_{p\in P_n}h_p\in\M_n .
+\]
+
+\section{Boxes and their sectors}\label{sec:boxes}
+
+\phantomsection\label{def:boundary}For $\kappa\in K_n=G^{\partial V_n}$ let $U_\kappa\in\M_n$ be the gauge transformation of the edges of $B_n$ which equals $\kappa$ on $\partial V_n$ and $1$ on $\Int$. For $y\in G^{\partial E_n}$ let $Q_y\in\M_n$ be the projection onto the configurations which agree with $y$ on $\partial E_n$. Let $\Zb_n$ be the $*$-algebra generated by all $U_\kappa$ and $Q_y$, and let $\Ab_n$ be the commutant of $\Zb_n$ in $\M_n$.
+
+\begin{lemma}\label{lem:boxes}
+Let $n\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Ab_n\subset\M_n\subset\Ab_{n+1}$.
+\item $H_n\in\Ab_n$, and $\alpha_t(X)=e^{itH_n}Xe^{-itH_n}$ for $X\in\Ab_n$.
+\item The charges at the vertices of $\partial V_n$ and the fluxes at the plaquettes of $P_{n+1}\setminus P_n$ belong to $\Ab_{n+1}$ and commute with $\Ab_n$.
+\end{enumerate}
+\end{lemma}
+
+\phantomsection\label{def:corner}So the union of the algebras $\Ab_n$ is dense in $\A$, and on each of them the dynamics is inner. Let $o$ be the lower left corner of $B_n$, and let $h_n(x)$ be the holonomy of the boundary of $B_n$, read counterclockwise from $o$. It depends only on $x$ restricted to $\partial E_n$; we also write $h(y)$ for $y\in G^{\partial E_n}$. Let $\Stab(y)=\{\kappa\in K_n:\kappa y=y\}$. By \eqref{eq:gauge} an element $\kappa\in\Stab(y)$ is determined by $\kappa_o$, and $\kappa\mapsto\kappa_o$ is a bijection from $\Stab(y)$ onto $Z(h(y))$. For every conjugacy class $C$ fix $c\in C$, and for $h\in C$ fix $\tau_h\in G$ with $h=\tau_hc\tau_h^{-1}$. For $a=(C,\pi)$ put
+\begin{equation}\label{eq:za}
+z_a=\sum_{y:\,h(y)\in C}Q_y\;\frac{\dim\pi}{|Z(c)|}\sum_{\kappa\in\Stab(y)}\chi_\pi\bigl(\tau_{h(y)}^{-1}\kappa_o\,\tau_{h(y)}\bigr)\,U_\kappa .
+\end{equation}
+
+\begin{lemma}\label{lem:sectors}
+The operators $z_a$ are nonzero, mutually orthogonal projections with sum $1$, and they are the minimal central projections of $\Ab_n$. Consequently each $\Ab_nz_a$ is a full matrix algebra.
+\end{lemma}
+
+\begin{lemma}\label{lem:mixture}
+Let $\varphi$ be a state of $\A$ whose restriction to $\Ab_n$ is $\beta$-KMS for the dynamics $X\mapsto e^{itH_n}Xe^{-itH_n}$, for instance a $\beta$-KMS state of $\A$. If $Y\in\Ab_n$, then
+\[
+\varphi(Y)=\sum_a\varphi(z_a)\,\frac{\rho_n(z_aY)}{\rho_n(z_a)} .
+\]
+\end{lemma}
+
+\section{One state at every temperature}\label{sec:unique}
+
+\phantomsection\label{def:E}Let $n\ge1$, let $e'$ be an edge on the bottom side of $B_n$, and let $e''$ be the edge which goes into the box from an end point $v$ of $e'$ which is not a corner; every edge of that side has such an end point. For an operator $X$ on the edges of a region which contains $e'$ and $e''$ let $\mathsf E(X)$ be the average of $U^*XU$ over the unitary operators $U$ on $\ell^2(G^{\{e',e''\}})$ with respect to Haar measure.
+
+\begin{lemma}\label{lem:reset}
+For the sector projections of $B_n$ and every type $a$ we have $\mathsf E(z_a)=d_a^2/|G|^2$.
+\end{lemma}
+
+\begin{proof}
+The operator $\mathsf E(X)$ is the normalised partial trace of $X$ over the two edges, tensored with the identity on them. Take a term $Q_yU_\kappa$ of \eqref{eq:za} with $\kappa\ne1$. Since $\kappa$ fixes $y$, the rule \eqref{eq:gauge} along the boundary shows that $\kappa_v$ is conjugate to $\kappa_o$, hence not $1$, and $U_\kappa$ replaces the value $x_{e''}$ by $x_{e''}\kappa_v^{-1}$. No basis vector on the edge $e''$ is left in place, so the partial trace of the term vanishes. The terms with $\kappa=1$ add up to $(\dim\pi)^2|Z(c)|^{-1}\sum_{y:\,h(y)\in C}Q_y$. The holonomy $h(y)$ contains the value on $e'$ exactly once, so it is uniformly distributed on $G$ when that value is, and the average over the edge $e'$ replaces the sum of the $Q_y$ by the number $|C|/|G|$. Since $|Z(c)|=|G|/|C|$, the result is $(|C|\dim\pi/|G|)^2$.
+\end{proof}
+
+\phantomsection\label{def:tn}Write $z_{n,a}$ for the projection $z_a$ of $B_n$, let $\rho_{n,a}(X)=\rho_n(z_{n,a}X)/\rho_n(z_{n,a})$ be the Gibbs state of the sector, and put $t_n(a',a)=\rho_{n+1,a'}(z_{n,a})$.
+
+\begin{lemma}\label{lem:doeblin}
+For all $n\ge1$ and all types $a$ and $a'$ we have $t_n(a',a)\ge e^{-6\beta J}d_a^2/|G|^2$.
+\end{lemma}
+
+\begin{proof}
+The edges $e'$ and $e''$ of $B_n$ touch no vertex of $\partial V_{n+1}$, so that $z'=z_{n+1,a'}$ commutes with every unitary $U$ on them. Write $H_{n+1}=H'+H''$\phantomsection\label{def:Hpp}, where $H''$ consists of the terms which act on $e'$ or $e''$. These are the vertex terms at the two end points of $e'$ and at the other end point of $e''$, and the terms of three plaquettes, the two which contain $e'$ and the other one which contains $e''$, so $0\le H''\le6J$, and $H'$ commutes with $U$. All terms commute, hence
+\[
+Ue^{-\beta H_{n+1}}U^*=e^{-\beta H'}\,Ue^{-\beta H''}U^*\le e^{-\beta H'}\le e^{6\beta J}e^{-\beta H_{n+1}} .
+\]
+The product $z_{n,a}z'$ is a projection, since $z'$ is central in $\Ab_{n+1}$ and $z_{n,a}$ belongs to $\Ab_{n+1}$ by Lemma~\ref{lem:boxes}(a). Therefore
+\[
+\Tr\bigl(U^*z_{n,a}U\,z'e^{-\beta H_{n+1}}\bigr)=\Tr\bigl(z_{n,a}z'\,Ue^{-\beta H_{n+1}}U^*\bigr)\le e^{6\beta J}\Tr\bigl(z_{n,a}z'e^{-\beta H_{n+1}}\bigr).
+\]
+Average over $U$. By Lemma~\ref{lem:reset} the left side becomes $(d_a^2/|G|^2)\Tr(z'e^{-\beta H_{n+1}})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+Existence comes from writing $\rho_n$ through gauge transformations, which shows that the states $\rho_n$ are consistent. Uniqueness follows from Lemma~\ref{lem:doeblin} by a contraction, and the same contraction, applied to a perturbed state, gives the decay.
+
+\phantomsection\label{def:W}\emph{Existence.} Since all terms commute, $e^{-\beta H_n}$ is the product of the operators $e^{-\beta h_v}$ and $e^{-\beta h_p}$. Write $e^{-\beta h_v}=\sum_gw_v(g)U_v(g)$, with $w_v$ a class function. Then
+\[
+e^{-\beta H_n}=\sum_{g\in G^{\Int}}W(g)\,U_g\,\Phi_n,\qquad W(g)=\prod_{v\in\Int}w_v(g_v),\qquad\Phi_n(x)=\prod_{p\in P_n}e^{-\beta f_p(\hol_{\partial p}x)},
+\]
+where $U_g$ is the gauge transformation which equals $g$ on $\Int$ and $1$ on $\partial V_n$, and $\Phi_n$ is the multiplication operator by the gauge invariant function $\Phi_n(x)$. The number $w_v(1)$ is positive, being the normalised trace of a positive invertible element of $\C[G]$. Let $X\in\M_m$, let $n\ge m$, and let $X(x',x)=\langle x'|X|x\rangle$. Then
+\[
+\Tr\bigl(e^{-\beta H_n}X\bigr)=\sum_gW(g)\sum_{x\in G^{E_n}}\Phi_n(x)\,X(g^{-1}x,x).
+\]
+\phantomsection\label{def:mun}A nonzero term needs $g_{t(e)}=x_eg_{s(e)}x_e^{-1}$ for all $e\notin E_m$. Every vertex of $B_n$ which is not an interior vertex of $B_m$ is joined to $\partial V_n$, where $g=1$, by a path outside $E_m$; hence $g=1$ there, and then $X(g^{-1}x,x)$ depends only on the values on $E_m$. For $X=1$ only $g=1$ remains. Dividing,
+\[
+\rho_n(X)=\sum_g\Bigl(\prod_v\frac{w_v(g_v)}{w_v(1)}\Bigr)\,\mathbb E_n\bigl[X(g^{-1}x,x)\bigr],
+\]
+where $g$ and $v$ now run over the interior of $B_m$ and $\mathbb E_n$ is the expectation for the probability $\mu_n$ on $G^{E_n}$ proportional to $\Phi_n$. The restriction of $\mu_n$ to $E_m$ is $\mu_m$: add the plaquettes one at a time, ring by ring as in the proof of Lemma~\ref{lem:plaquettes}, so that each new plaquette has new edges. The holonomy around a new plaquette can be given any value by the choice of the new edges, independently of the configuration already there, so that the new weight, summed over the values on the new edges, is a fixed multiple of $\sum_{h\in G}e^{-\beta f_p(h)}$. Hence $\rho_n(X)=\rho_m(X)$, and there is a state $\varphi_\beta$ of $\A$ with $\varphi_\beta(X)=\rho_n(X)$ for $X\in\M_m$ and $n\ge m$. It is a KMS state: given $X,Y\in\M_m$ and $n>m$ we have $\alpha_t(Y)=e^{itH_n}Ye^{-itH_n}$ for all complex $t$ by Lemma~\ref{lem:boxes}, and $\rho_n$ is the Gibbs state of $H_n$.
+
+\phantomsection\label{def:phiprime}\emph{Uniqueness.} Let $\varphi$ be a $\beta$-KMS state. Since $z_{n,a}\in\Ab_{n+1}$, Lemma~\ref{lem:mixture} gives
+\[
+\varphi(z_{n,a})=\sum_{a'}\varphi(z_{n+1,a'})\,t_n(a',a).
+\]
+By Lemma~\ref{lem:doeblin} and $\sum_ad_a^2=|G|^2$, the stochastic matrix $t_n$ is $e^{-6\beta J}$ times the matrix whose rows are all equal to $(d_a^2/|G|^2)_a$, plus $1-e^{-6\beta J}$ times another stochastic matrix. The first part cancels in differences. So for a second KMS state $\varphi'$ and every $n'>n$,
+\begin{equation}\label{eq:contract}
+\sum_a\bigl|\varphi(z_{n,a})-\varphi'(z_{n,a})\bigr|\le\bigl(1-e^{-6\beta J}\bigr)^{n'-n}\sum_a\bigl|\varphi(z_{n',a})-\varphi'(z_{n',a})\bigr|,
+\end{equation}
+and the sum on the right is at most $2$. Hence $\varphi(z_{n,a})=\varphi'(z_{n,a})$, and by Lemma~\ref{lem:mixture} the two states agree on $\Ab_n$. The union of the $\Ab_n$ is dense in $\A$.
+
+\emph{Decay of correlations.} Let $X\in\M_m$, let $n>m$, and let $Y$ act on edges outside $B_n$ with $\varphi_\beta(Y^*Y)>0$. Consider the state $\varphi'(\,\cdot\,)=\varphi_\beta(Y^*\,\cdot\,Y)/\varphi_\beta(Y^*Y)$. The operator $Y$ commutes with $\Ab_n$, and $\Ab_n$ is invariant under the dynamics, so that for $S,T\in\Ab_n$
+\[
+\varphi_\beta\bigl(Y^*S\,\alpha_{i\beta}(T)\,Y\bigr)=\varphi_\beta\bigl(Y^*Y\,S\,\alpha_{i\beta}(T)\bigr)=\varphi_\beta\bigl(T\,Y^*YS\bigr)=\varphi_\beta\bigl(Y^*TS\,Y\bigr).
+\]
+For $k\le n$ we have $\Ab_k\subset\Ab_n$, and on $\Ab_k$ the dynamics is generated by $H_k$ (Lemma~\ref{lem:boxes}(b)). So Lemma~\ref{lem:mixture} applies to $\varphi'$ in the boxes up to $B_n$, and \eqref{eq:contract} holds with $\varphi_\beta$ and $\varphi'$, with $m+1$ in place of $n$ and $n$ in place of $n'$. Since $X\in\Ab_{m+1}$, another use of Lemma~\ref{lem:mixture} gives $|\varphi'(X)-\varphi_\beta(X)|\le2\norm X(1-e^{-6\beta J})^{n-m-1}$, that is
+\[
+\bigl|\varphi_\beta(XY^*Y)-\varphi_\beta(X)\,\varphi_\beta(Y^*Y)\bigr|\le2\,\norm X\bigl(1-e^{-6\beta J}\bigr)^{n-m-1}\varphi_\beta(Y^*Y).
+\]
+If $\varphi_\beta(Y^*Y)=0$ both sides vanish, since $XY^*Y=Y^*XY$. Finally, an operator $Y$ on the edges in question is $P_1-P_2+i(P_3-P_4)$ with positive operators $P_j$ on the same edges and of norm at most $\norm Y$, and we apply the last bound with $Y_j=P_j^{1/2}$.
+\end{proof}
+
+\section{Kitaev's Hamiltonian in a box}\label{sec:gibbs}
+
+\phantomsection\label{def:gibbs}From here on $h_v=1-A_v$ and $h_p=1-B_p$. Since $e^{-\beta(1-Q)}=q+(1-q)Q$ for a projection $Q$, expanding the product over the interior vertices gives
+\begin{equation}\label{eq:expand}
+e^{-\beta H_n}=\sum_{g\in G^{\Int}}w(g)\,U_g\,\Phi_n,\qquad \Phi_n=\prod_{p\in P_n}\bigl(q+(1-q)B_p\bigr),
+\end{equation}
+\phantomsection\label{def:w0}where $w(g)=\prod_{v\in\Int}w_0(g_v)$ with $w_0(1)=q+(1-q)/|G|$ and $w_0(k)=(1-q)/|G|$ for $k\ne1$, and $U_g$ is the gauge transformation which equals $g$ on $\Int$ and $1$ on $\partial V_n$. We also write $\Phi_n(x)$ for the function by which the operator $\Phi_n$ multiplies; it is gauge invariant. Note that $w_0(k)/w_0(1)=r$ for $k\ne1$.
+
+\phantomsection\label{def:mu}Let $\mu_n$ be the probability on $G^{E_n}$ proportional to $\Phi_n(x)$, with expectation $\mathbb E_n$. Let $B_0$ be the origin alone, $h_0=1$ and $\mu_0$ the point mass on the empty configuration. For a class function $f$ let $\bar f=|G|^{-1}\sum_{k}f(k)$.
+
+\begin{lemma}\label{lem:plaquettes}
+\textup{(a)} Let $0\le m<n$. The restriction of $\mu_n$ to $E_m$ is $\mu_m$, and for every class function $f$
+\[
+\mathbb E_n\bigl[f(h_n)\,\bigm|\,x|_{E_m}\bigr]=\bar f+r^{4(n^2-m^2)}\bigl(f(h_m)-\bar f\bigr).
+\]
+\textup{(b)}\phantomsection\label{def:xi} There are loops at $o$, one around each of the $N$ plaquettes of $B_n$, whose holonomies $\xi_1,\dots,\xi_N$ generate the holonomies of all loops at $o$, are independent with the law $\nu=r\,\delta_1+(1-r)\,u$ under $\mu_n$, and satisfy $h_n=\xi_1\xi_2\cdots\xi_N$.
+\end{lemma}
+
+\begin{proposition}\label{prop:flux}\phantomsection\label{def:fn}
+Let $1\le m\le n$, let $X\in\M_m$, and let $f$ be a class function. Write $f_n$ for the multiplication operator by $f(h_n)$. Then
+\[
+\rho_n(f_nX)=\bar f\,\rho_m(X)+r^{4(n^2-m^2)}\,\rho_m\bigl((f_m-\bar f)X\bigr).
+\]
+In particular, with $f=1$, $\rho_n(X)=\rho_m(X)$.
+\end{proposition}
+
+The identity $\rho_n(X)=\rho_m(X)$ is the consistency already found in Section~\ref{sec:unique}. The new information is the behaviour of the flux through the boundary, and Theorem~\ref{thm:sector} rests on it.
+
+\section{What an experiment would see}\label{sec:experiment}
+
+The formulas below describe the thermal state $\varphi_\beta$ and involve no limit: they hold in the state $\rho_n$ of any box $B_n$, with the Hamiltonian $H_n$, that contains the operators measured. Non-abelian topological order has been prepared on trapped-ion processors for the dihedral group of order eight \cite{Iqbal} and for the symmetric group $S_3$ on three letters \cite{Lo}. We do not model the noise of any device.
+
+\subsection{How to sample the thermal state}
+\phantomsection\label{def:eR}For an irreducible representation $R$ of $G$ of dimension $d_R$ let
+\[
+e_R(v)=\frac{d_R}{|G|}\sum_{k\in G}\chi_R(k^{-1})\,U_v(k),
+\]
+the projection onto charge $R$ at $v$.
+
+\begin{proposition}\label{prop:noise}
+In $\varphi_\beta$ the charges at distinct vertices and the conjugacy classes of the holonomies of distinct plaquettes are independent. A plaquette holonomy lies in the class $C$ with probability $\nu(C)$, and the charge at a vertex is $R$ with probability $r\,1[R=1]+(1-r)\,d_R^2/|G|$. In particular $\varphi_\beta(A_v)=\varphi_\beta(B_p)=(1+(|G|-1)e^{-\beta})^{-1}$.
+\end{proposition}
+
+The operator $e^{-\beta H_n}$ is a function of the charges at the interior vertices and of the flux classes of the plaquettes. Hence $\rho_n$ is a multiple of the trace on each of their joint eigenspaces. In $\varphi_\beta$ these labels are therefore independent, with the laws of Proposition~\ref{prop:noise}, and given the labels all states of the box which carry them are equally likely. As $\beta\to\infty$ one has $r\to1$, every limit point of $\varphi_\beta$ satisfies $A_v=B_p=1$, and by the theorem of \cite{CuiEtAl} there is only one such state, the frustration-free ground state.
+
+\subsection{Wilson loops}
+Measuring the edges on the boundary of $B_n$ in the basis $\{|g\rangle\}$ gives $h_n$. On functions of the configuration the state $\rho_n$ is $\mathbb E_n$, since only $g=1$ contributes to the trace in \eqref{eq:expand}. Lemma~\ref{lem:plaquettes}(a) with $m=0$ and $f=\chi_R/d_R$ gives, for every $R\ne1$,
+\begin{equation}\label{eq:wilson}
+\varphi_\beta\Bigl(\frac{\chi_R(h_n)}{d_R}\Bigr)=r^{4n^2},
+\end{equation}
+\phantomsection\label{def:A}and the same proof gives $r^{A}$ for a rectangle of $A$ plaquettes. The area law holds at all temperatures, and its rate $-\log r$ is the same for every representation. For $S_3$ the two nontrivial Wilson loops must therefore have the same expectation, which is a test that needs no knowledge of $\beta$. The flux class itself has the law $\varphi_\beta(h_n\in C)=|C|\bigl((1-r^N)/|G|+r^N1[C=\{1\}]\bigr)$.
+
+\subsection{Anyon statistics for \texorpdfstring{$S_3$}{S3}}
+\phantomsection\label{def:S3}The group $S_3$ has eight anyon types: the vacuum $A$, and $B$, $C$ with trivial class and the sign and two-dimensional representations; $D$, $E$ on the transpositions, with the two characters of $Z(c)\cong\Z/2\Z$; and $F$, $G$, $H$ on the three-cycles, with the three characters of $Z(c)\cong\Z/3\Z$. Put $\lambda=r^M$, $\nu_2=(1+2r)/3$, $\nu_3=(1+r)/2$ and
+\[
+s_1=\frac{1-r^N}{6},\qquad s_2=\frac{\nu_2^N-r^N}{2},\qquad s_3=\frac{\nu_3^N-r^N}{3},\qquad T_i=r^N+s_i .
+\]
+Theorem~\ref{thm:statistics} becomes Table~\ref{tab:s3}, in which $\omega=e^{2\pi i/3}$. The smallest box, $n=1$, has twelve edges, four plaquettes and one interior vertex ($N=4$, $M=1$), and $n=2$ has forty edges ($N=16$, $M=9$). Figure~\ref{fig:s3} shows the eight probabilities for these two sizes; their limits are $1/36$, $1/36$, $4/36$, $9/36$, $9/36$, $4/36$, $4/36$, $4/36$. Figure~\ref{fig:box} shows which edges enter the measurement. The flux class is read from the boundary edges alone; the representation $\pi$ is read by the gauge transformations $U_\kappa$, which also act on the edges from the boundary into the box.
+
+\begin{table}[tbp]
+\begin{center}
+\begin{tabular}{llcl}
+\toprule
+type & class, representation & $d_a$ & $\varphi_\beta(z_a)$\\
+\midrule
+$A$ & $1$, trivial & $1$ & $(T_1+3\lambda T_2+2\lambda T_3)/6$\\
+$B$ & $1$, sign & $1$ & $(T_1-3\lambda T_2+2\lambda T_3)/6$\\
+$C$ & $1$, two-dimensional & $2$ & $2\,(T_1-\lambda T_3)/3$\\
+$D$ & transpositions, $+1$ & $3$ & $3\,(s_1+\lambda s_2)/2$\\
+$E$ & transpositions, $-1$ & $3$ & $3\,(s_1-\lambda s_2)/2$\\
+$F$ & three-cycles, $1$ & $2$ & $2\,(s_1+2\lambda s_3)/3$\\
+$G$, $H$ & three-cycles, $\omega^{\pm1}$ & $2$ & $2\,(s_1-\lambda s_3)/3$ each\\
+\bottomrule
+\end{tabular}
+\end{center}
+\caption{The probability that the total charge of $B_n$ is of each type, for $G=S_3$; here $\omega=e^{2\pi i/3}$.}\label{tab:s3}
+\end{table}
+
+\begin{figure}[tbp]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\foreach \i in {0,...,4}{
+  \draw[gray!55] (\i,0)--(\i,4);
+  \draw[gray!55] (0,\i)--(4,\i);
+}
+\draw[very thick] (0,0) rectangle (4,4);
+\foreach \i in {1,2,3}{
+  \draw[very thick,dashed] (\i,0)--(\i,1);
+  \draw[very thick,dashed] (\i,3)--(\i,4);
+  \draw[very thick,dashed] (0,\i)--(1,\i);
+  \draw[very thick,dashed] (3,\i)--(4,\i);
+}
+\foreach \i in {0,...,4}{
+  \foreach \j in {0,...,4}{ \fill (\i,\j) circle (1.4pt); }
+}
+\node[below left] at (0,0) {$o$};
+\node[right] at (4.3,3.0) {thick: $\partial E_n$, gives the flux $h_n$};
+\node[right] at (4.3,2.0) {dashed: also moved by $U_\kappa$};
+\node[right] at (4.3,1.0) {here $n=2$, $N=16$, $M=9$};
+\end{tikzpicture}
+\end{center}
+\caption{The box $B_2$. The sector projection $z_a$ of \eqref{eq:za} acts only on the thick and dashed edges.}\label{fig:box}
+\end{figure}
+
+\input{fig_s3}
+
+\section{A diagonal}\label{sec:diagonal}
+
+The algebra $\D$ of Theorem~\ref{thm:diagonal} is built one annulus at a time. Start with a maximal abelian subalgebra of $\Ab_1$ which contains the charge at the origin and the fluxes of $B_1$, and at each step add a maximal abelian subalgebra of the relative commutant of $\Ab_n$ in $\Ab_{n+1}$ which contains the new charges and fluxes (Lemma~\ref{lem:boxes}(c)). The dynamics fixes $\D$ pointwise. \phantomsection\label{def:cocycle}In the groupoid picture of the pair $(\A,\D)$ it is therefore given by a cocycle $c$ on an approximately finite dimensional (AF) equivalence relation, which counts the change in the number of violated constraints, and Theorem~\ref{thm:unique} says that this cocycle has exactly one quasi-invariant measure with Radon--Nikodym derivative $e^{-\beta c}$ \cite[Proposition II.5.4]{Renault}. The authors of \cite{POP} treat the abelian case by this route. Theorem~\ref{thm:unique} does not use Theorem~\ref{thm:diagonal}.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=\arabic*.]
+\item \emph{Twisted doubles and string nets.} Is the KMS state unique for twisted quantum doubles and for Levin--Wen models? The proof of Theorem~\ref{thm:unique} uses commuting local terms, boundary data which they conserve, and Lemma~\ref{lem:reset}. With a $3$-cocycle the gauge transformations acquire phases, and for general string nets the vertex terms do not come from a group action at all, so the sector projections and the lemma have to be found anew.
+\item \emph{Three dimensions.} How many KMS states does a three-dimensional quantum double have at low temperature? The sectors of a box are then indexed by gauge classes of fields on its boundary surface, their number grows with the box, and Lemma~\ref{lem:doeblin} has no uniform analogue.
+\item \emph{Interacting anyons.} Theorem~\ref{thm:unique} allows any energies, but no interaction between the anyons at different sites. Interactions can create several KMS states: if the flux energies are set to zero and neighbouring fluxes of the toric code are coupled ferromagnetically, the fluxes have the law of the two-dimensional Ising model without a field, which has two phases at low temperature. \phantomsection\label{def:V}Is the KMS state of $H+\varepsilon V$ unique when $V$ is a translation-invariant local perturbation, $\beta$ is fixed and $\varepsilon$ is small? The boundary data of a box are then no longer conserved by the dynamics inside it.
+\item \emph{Relaxation of the sectors.} Theorem~\ref{thm:statistics} is a statement about equilibrium, and its proof computes traces against $e^{-\beta H_n}$ without using any evolution. Under the Davies evolution of \cite{LPP23}, how fast does the probability of the type $a$ in $B_n$ approach its equilibrium value from the vacuum, as a function of $n$? The uniform gap gives convergence after a time proportional to the volume of the whole system, and no dependence on $n$ for a system much larger than $B_n$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+\sloppy Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\par\fussy
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}. The agents that worked on this paper are named in the declaration below.
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+Claude Sonnet 5.6 (Anthropic), working as a coding agent in one session in the author's research system, developed the statements and proofs, wrote the numerical check and the text, and carried out the literature search. Claude Sonnet 5.5 and Claude Sonnet 5.6, in separate sessions, checked the proofs and the references and revised the text. The author set the research direction. The author takes full responsibility for the content of this paper.
+
+\section*{Code and data availability}
+\sloppy The projections of Lemma~\ref{lem:sectors} and the analogue of \eqref{eq:statistics} on a disc with three plaquettes and one interior vertex, to which the same proof applies, were checked in floating point arithmetic for $G=S_3$; they agree to within $10^{-14}$. Lemma~\ref{lem:reset} was checked on the same disc, also to within $10^{-14}$. The scripts \texttt{check\_sectors\_sparse.py} and \texttt{check\_reset.py}, with their outputs, and \texttt{make\_fig.py}, which compares Table~\ref{tab:s3} with \eqref{eq:statistics} and draws Figure~\ref{fig:s3}, are distributed with the source of this paper at \url{https://github.com/yspennstate/quantum-double-kms-uniqueness}, in the directory \texttt{code}. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}. No data were used.
+
+\appendix
+
+\section{Proofs}\label{sec:proofs}
+
+We prove the lemmas of Sections~\ref{sec:boxes} and~\ref{sec:gibbs} first and then the theorems of the introduction.
+
+\subsection{Proof of Lemma~\ref{lem:boxes}}
+(a) No edge of $E_n$ touches $\partial V_{n+1}$, so an operator in $\M_n$ commutes with $\Zb_{n+1}$.
+
+(b) Vertex terms at interior vertices commute with the gauge transformations at other vertices and do not change the edges of $\partial E_n$, and plaquette terms are gauge invariant multiplication operators, by the transformation rule \eqref{eq:gauge} of holonomies. Hence $H_n\in\Ab_n$. It remains to see that the other terms of $H_\Lambda$ commute with $X\in\Ab_n$. For $v\in\partial V_n$ the operator $U_v(g)$ is the product of some $U_\kappa$ and of an operator on edges outside $E_n$, and both commute with $X$. A vertex outside $B_n$ touches no edge of $E_n$. A plaquette outside $P_n$ has at most one edge in $E_n$, and that edge lies in $\partial E_n$; hence $h_p$ is a combination of products of some $Q_y$ with operators outside $E_n$, and commutes with $X$.
+
+(c) As in (b), the operators $U_v(g)$ with $v\in\partial V_n$, and the multiplication operators by functions of the holonomy of a plaquette outside $P_n$, commute with $\Ab_n$. A charge at $v\in\partial V_n$ lies in $\M_{n+1}$, commutes with the gauge transformations at the vertices of $\partial V_{n+1}$, and does not change the edges of $\partial E_{n+1}$. A flux at $p\in P_{n+1}\setminus P_n$ is a gauge invariant multiplication operator in $\M_{n+1}$. \qed
+
+\subsection{Proof of Lemmas~\ref{lem:sectors} and \ref{lem:mixture}}
+\phantomsection\label{def:crossed}The group $K_n$ acts freely on $G^{E_n}$. Indeed, if $\kappa x=x$ then $\kappa$ fixes the restriction of $x$ to $\partial E_n$, so all $\kappa_v$ with $v\in\partial V_n$ are conjugate to $\kappa_o$; if $\kappa\ne1$ none of them is $1$, and then $\kappa$ changes $x_e$ on every edge $e$ joining $\partial V_n$ to $\Int$. Therefore the operators $Q_yU_\kappa$ are linearly independent, and since $U_\kappa Q_yU_\kappa^*=Q_{\kappa y}$ the algebra $\Zb_n$ is the crossed product of the functions on $G^{\partial E_n}$ by $K_n$. The orbits of $K_n$ on $G^{\partial E_n}$ are the sets $\{y:h(y)\in C\}$, and the stabiliser of $y$ is $\Stab(y)\cong Z(h(y))$. The minimal central projections of such a crossed product are obtained by summing over an orbit the central idempotents of the group algebras of the stabilisers, which gives the formula \eqref{eq:za} for $z_a$. Since $\Ab_n$ is the commutant of $\Zb_n$, the two algebras have the same centre.
+
+For Lemma~\ref{lem:mixture}, note that a $\beta$-KMS state of $\A$ satisfies the assumption by Lemma~\ref{lem:boxes}(b). \phantomsection\label{def:sigmaden}On the matrix algebra $\Ab_nz_a$ write $\varphi=\Tr(\sigma\,\cdot\,)$ and $H=H_nz_a$. The KMS condition reads $\Tr(\sigma Xe^{-\beta H}Ye^{\beta H})=\Tr(\sigma YX)$. With $X$ equal to the unit $z_a$ of this algebra it shows that $\sigma$ commutes with $e^{\beta H}$, and then it says that $\sigma e^{\beta H}$ commutes with every $X$. So $\sigma$ is a multiple of $e^{-\beta H}$, and the multiple is fixed by $\Tr\sigma=\varphi(z_a)$. The trace of the matrix algebra $\Ab_nz_a$ is proportional to the trace of $\ell^2(G^{E_n})$ restricted to it, and $\rho_n(z_a)>0$ because $z_a\ne0$. \qed
+
+\subsection{Proof of Lemma~\ref{lem:plaquettes}}
+\phantomsection\label{def:Omega}Pass from $B_m$ to $B_n$ by adding one plaquette at a time, ring by ring, going once around each ring from a plaquette next to a corner, so that each region $\Omega$ obtained on the way is a disc (for $m=0$ the first region is the origin), and let $\mu_\Omega$ be the probability on the configurations of $\Omega$ proportional to $\prod_{p\subset\Omega}(q+(1-q)B_p)$. Let $\Omega'=\Omega\cup p$. The common part of $\partial p$ and $\Omega$ is a path $\sigma$ of one to three edges, or a single vertex at the first step when $\Omega$ is a vertex, and the rest of $\partial p$ is a path $\sigma'$ of new edges with the same end points and new interior vertices. Let $v_0$ be an end point of $\sigma$ and $\eta$ the holonomy of $\partial p$ read from $v_0$. For given values on $\Omega$, the values on the new edges are parametrised by $\eta$ together with the values on all new edges but one. Hence the restriction of $\mu_{\Omega'}$ to $\Omega$ is $\mu_\Omega$, and $\eta$ is independent of the configuration on $\Omega$ with law
+\[
+\frac{q+(1-q)\,1[\eta=1]}{1+(|G|-1)q}=\nu(\eta).
+\]
+The boundary of $\Omega'$ arises from that of $\Omega$ by replacing $\sigma$ by $\sigma'$, so that its holonomy, read from a suitable end point, is the holonomy of $\partial\Omega$ multiplied by $\eta$ or by $\eta^{-1}$, according to the orientation. Since $\nu$ is invariant under inversion and $f$ is a class function,
+\[
+\mathbb E_{\Omega'}\bigl[f(\hol_{\partial\Omega'})-\bar f\,\bigm|\,x|_\Omega\bigr]=r\,\bigl(f(\hol_{\partial\Omega})-\bar f\bigr).
+\]
+There are $4(n^2-m^2)$ steps, and part (a) follows from the tower property.
+
+For part (b) start the construction at the vertex $o$ and add the plaquettes of $B_n$ row by row, so that every region is a disc containing $o$ on its boundary. At a step $\Omega'=\Omega\cup p$ write the boundary of $\Omega$, read counterclockwise from $o$, \phantomsection\label{def:xiloop}as a path $\zeta$ from $o$ to the first end point $v_1$ of $\sigma$ followed by a path back to $o$ which begins with $\sigma$. Let $\eta$ now be the holonomy of $\partial p$ read counterclockwise from $v_1$, and put $\xi=\hol_\zeta^{-1}\,\eta\,\hol_\zeta$, the holonomy of the loop which follows $\zeta$, runs around $p$ and returns along $\zeta$. Then $\hol_{\partial\Omega'}=\hol_{\partial\Omega}\,\xi$. Given the configuration on $\Omega$, the element $\eta$ has the law $\nu$, which is invariant under conjugation, so $\xi$ is independent of that configuration and has the law $\nu$. The loops in $\Omega'$ are generated by the loops in $\Omega$ and this one. Induction over the $N$ steps gives part (b). \qed
+
+\subsection{Proof of Proposition~\ref{prop:flux}}
+Let $X(x',x)=\langle x'|X|x\rangle$. By the expansion \eqref{eq:expand} of $e^{-\beta H_n}$ over gauge transformations,
+\[
+\Tr\bigl(f_n\,e^{-\beta H_n}X\bigr)=\sum_{g}w(g)\sum_{x\in G^{E_n}}f(h_n(x))\,\Phi_n(x)\,X(g^{-1}x,x).
+\]
+A nonzero term needs $(g^{-1}x)_e=x_e$ for all $e\notin E_m$, that is $g_{t(e)}=x_e\,g_{s(e)}x_e^{-1}$. Every vertex of $B_n$ which is not an interior vertex of $B_m$ is joined to $\partial V_n$, where $g=1$, by a path outside $E_m$; hence $g=1$ there. Conversely, if $g$ is supported on the interior vertices of $B_m$ then $g^{-1}x=x$ outside $E_m$, and $X(g^{-1}x,x)$ depends only on $x|_{E_m}$. The same computation with $f=1$ and $X=1$ forces $g=1$. Dividing,
+\[
+\rho_n(f_nX)=\sum_{g}\frac{w_m(g)}{w_0(1)^{(2m-1)^2}}\;\mathbb E_n\bigl[f(h_n)\,X(g^{-1}x,x)\bigr],
+\]
+where $g$ runs over the maps from the interior vertices of $B_m$ to $G$ and $w_m$ is the weight $w$ for $B_m$. Now apply Lemma~\ref{lem:plaquettes}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:sector}}
+Fix $a=(C,\pi)$ and split the sector projection $z_a$ of \eqref{eq:za} into the terms with $\kappa=1$ and those with $\kappa\ne1$. The terms with $\kappa=1$ add up to $(\dim\pi)^2|Z(c)|^{-1}f_n$, where $f$ is the indicator function of $C$, so that $\bar f=|C|/|G|$ and $\bar f(\dim\pi)^2/|Z(c)|=d_a^2/|G|^2$. By Proposition~\ref{prop:flux}, and since $\norm{f_m-\bar f}\le1$, their contribution to $\rho_n(z_aX)$ differs from $(d_a^2/|G|^2)\,\rho_m(X)$ by at most $(\dim\pi)^2\norm X\,r^{4(n^2-m^2)}$.
+
+\phantomsection\label{def:O}Now let $\kappa\in\Stab(y)$ with $\kappa\ne1$, and let $\gamma$ be the gauge transformation of $B_n$ equal to $\kappa$ on $\partial V_n$ and to $g$ on $\Int$. Then
+\[
+\Tr\bigl(Q_yU_\kappa e^{-\beta H_n}X\bigr)=\sum_gw(g)\sum_{x:\,x|_{\partial E_n}=y}\Phi_n(x)\,X(\gamma^{-1}x,x).
+\]
+As before, a nonzero term needs $\gamma_{t(e)}=x_e\gamma_{s(e)}x_e^{-1}$ for all $e\notin E_m$. Let $O$ be the set of vertices of $\Int$ which are not interior vertices of $B_m$; it has $(2n-1)^2-(2m-1)^2$ elements. The edges outside $E_m$ connect every vertex outside the interior of $B_m$ to $\partial V_n$, since each vertex of $\partial V_m$ has an edge leaving $B_m$. On every such vertex the value of $\gamma$ is therefore determined by $\kappa$ and the part $x_{\mathrm{out}}$ of $x$ outside $E_m$, and it is conjugate to $\kappa_o\ne1$. So the vertices of $O$ contribute to $w(g)$ the factor $w_0(k)^{|O|}$, with any $k\ne1$. Only those $x_{\mathrm{out}}$ contribute which are fixed by $\gamma^{-1}$; each of them determines $\gamma$ outside the interior of $B_m$. Fix one, let $U_\eta$ be the gauge transformation of the edges of $B_m$ with the values of $\gamma$ on the boundary of $B_m$ and $1$ inside, and let $K=\prod(q+(1-q)A_v)$, the product over the interior vertices of $B_m$. Let $\Phi$ be the multiplication operator on $\ell^2(G^{E_m})$ by $x_{\mathrm{in}}\mapsto\Phi_n(x_{\mathrm{in}},x_{\mathrm{out}})$. The sum over the values of $g$ inside $B_m$ and over $x_{\mathrm{in}}$ is then
+\[
+\Tr\bigl(U_\eta KX\Phi\bigr)=\Tr\bigl(XU_\eta\,\Phi K\bigr),
+\]
+where the equality holds because $\Phi$ is invariant under $\gamma$, hence commutes with $U_\eta$ and with $K$. Now $\Phi K$ is a positive operator and $\norm{XU_\eta}=\norm X$, so the modulus is at most
+\[
+\norm X\,\Tr(\Phi K)=\norm X\,w_0(1)^{(2m-1)^2}\sum_{x_{\mathrm{in}}}\Phi_n(x_{\mathrm{in}},x_{\mathrm{out}}).
+\]
+Summing over $x_{\mathrm{out}}$ and dividing by $\Tr(e^{-\beta H_n})=w_0(1)^{(2n-1)^2}\sum_x\Phi_n(x)$ gives
+\[
+\frac{\bigl|\Tr(Q_yU_\kappa e^{-\beta H_n}X)\bigr|}{\Tr(e^{-\beta H_n})}\le\norm X\,r^{|O|}\,\mu_n\bigl(x|_{\partial E_n}=y\bigr).
+\]
+The coefficient of $Q_yU_\kappa$ in \eqref{eq:za} has modulus at most $(\dim\pi)^2/|Z(c)|$, there are fewer than $|Z(c)|$ such $\kappa$ for each $y$, and the probabilities add up to at most $1$ over $y$. So the terms with $\kappa\ne1$ contribute at most $(\dim\pi)^2\norm X\,r^{|O|}$. Since $|O|\le4(n^2-m^2)$ and $r<1$, the two bounds add up to at most $2(\dim\pi)^2\norm X\,r^{|O|}$. Finally $\rho_m(X)=\varphi_\beta(X)$ by Theorem~\ref{thm:unique}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:statistics} and of Proposition~\ref{prop:noise}}
+Since $z_a\in\M_n$ we have $\varphi_\beta(z_a)=\rho_n(z_a)$. \phantomsection\label{def:rprime}Let $\kappa\in\Stab(y)$ and $k=\kappa_o$. In $\Tr(Q_yU_\kappa e^{-\beta H_n})$ a term survives when $\gamma_{t(e)}=x_e\gamma_{s(e)}x_e^{-1}$ on every edge of $B_n$. Such a $\gamma$ exists, and is then unique, exactly when $k$ commutes with the holonomies of all closed paths through $o$, and then $\gamma_v$ is conjugate to $k$ at every vertex. Hence
+\[
+\rho_n(Q_yU_\kappa)=\lambda_n(k)\,\mu_n\bigl(x|_{\partial E_n}=y,\ \text{all holonomies of loops at $o$ lie in }Z(k)\bigr).
+\]
+By Lemma~\ref{lem:plaquettes}(b), the loop holonomies at $o$ are generated by $N$ independent elements with law $\nu$ whose ordered product is $h_n$. All of them lie in the subgroup $Z(k)$ with probability $\nu(Z(k))^N$, and, given that, each has the law $\nu$ conditioned on $Z(k)$, which is $r'\delta_1$ plus $(1-r')$ times the uniform law on $Z(k)$, with $r'=r/\nu(Z(k))$. So the product has the law $r'^N\delta_1$ plus $(1-r'^N)$ times uniform, and for $h\in Z(k)$
+\[
+\mu_n\bigl(h_n=h,\ \text{all loop holonomies in }Z(k)\bigr)=r^N1[h=1]+\frac{\nu(Z(k))^N-r^N}{|Z(k)|}.
+\]
+Summing \eqref{eq:za} over $y$ with $h(y)=h$ and then over $h\in C$, using invariance under conjugation to reduce to $h=c$, and then replacing $k$ by $k^{-1}$, which changes neither $\lambda_n(k)$ nor $Z(k)$, gives \eqref{eq:statistics}. In the term $k=1$ one has $Z(k)=G$ and $\nu(G)=1$, and the other terms carry the factor $r^M$; this gives the limit.
+
+\phantomsection\label{def:F}For Proposition~\ref{prop:noise}, let $F$ be a product of functions of the classes of distinct plaquette holonomies, and let $v_1,\dots,v_j$ be distinct vertices. Take $n$ large. Expanding $\prod_ie_{R_i}(v_i)$ into gauge transformations and using \eqref{eq:expand}, only the term which cancels contributes to each trace, because interior gauge transformations act freely. This gives
+\[
+\rho_n\Bigl(\prod_{i}e_{R_i}(v_i)\,F\Bigr)=\mathbb E_n[F]\prod_i\Bigl(\frac{d_{R_i}}{|G|}\sum_{k\in G}\chi_{R_i}(k^{-1})\,r^{1[k\ne1]}\Bigr).
+\]
+Each factor equals $r\,1[R_i=1]+(1-r)\,d_{R_i}^2/|G|$, and $\mathbb E_n[F]$ factorises by Lemma~\ref{lem:plaquettes}(b), since $\xi_i$ is conjugate to the holonomy of its plaquette. Finally $A_v=e_1(v)$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:diagonal}}
+\phantomsection\label{def:D}Let $D_1$ be a maximal abelian subalgebra of $\Ab_1$ which contains the charges at the origin and the fluxes in $P_1$. For $n\ge1$ let $E'_n$ be a maximal abelian subalgebra of $\Ab_n'\cap\Ab_{n+1}$ which contains the charges at the vertices of $\partial V_n$ and the fluxes in $P_{n+1}\setminus P_n$ (Lemma~\ref{lem:boxes}(c)), and let $D_{n+1}$ be generated by $D_n$ and $E'_n$. Then $D_{n+1}$ is maximal abelian in $\Ab_{n+1}$: in each simple summand, acting on $\C^{L}$ and decomposed under $\Ab_n$ as the sum of tensor products $\bigoplus_i\C^{k_i}\otimes\C^{m_i}$ with $\sum_ik_im_i=L$, the algebra $D_{n+1}$ has dimension $\sum_ik_im_i$. Moreover every partial isometry $v\in\Ab_n$ with $v^*v$ and $vv^*$ minimal projections of $D_n$ commutes with $E'_j$ for all $j\ge n$, and therefore satisfies $vD_jv^*\subset D_j$ and $v^*D_jv\subset D_j$. In this situation the closure $\D$ of $\bigcup_nD_n$ is a $C^*$-diagonal in the sense of \cite{Kumjian} of the closure of $\bigcup_n\Ab_n$ \cite{SV}, \cite[Chapter III]{Renault}, and this closure is $\A$ by Lemma~\ref{lem:boxes}(a). By construction $\D$ contains every charge and every flux, and $H_n\in D_n$, so that Lemma~\ref{lem:boxes}(b) gives $\alpha_t(d)=d$ for $d\in D_n$.
+
+Both $\D$ and the product diagonal of $\A$ come from increasing sequences of this kind. By Krieger's theorem \cite{Krieger} AF equivalence relations are classified by their dimension groups with order unit, which for both relations is $K_0(\A)$ with the class of the unit. An isomorphism of the two relations induces an isomorphism of their $C^*$-algebras which carries one diagonal onto the other \cite[Chapter III]{Renault}, \cite{SV}, and both algebras are $\A$.
+
+For abelian $G$ the charges and fluxes generate a maximal abelian subalgebra of $\A$ \cite{POP}, which must then be $\D$. For non-abelian $G$ all $U_v(k)$ commute with all charges and fluxes, so that the commutant of the algebra they generate is not abelian, while $\D$ is maximal abelian. \qed
+
+\begin{thebibliography}{99}
+\bibitem{AFH07} R. Alicki, M. Fannes and M. Horodecki, \emph{A statistical mechanics view on Kitaev's proposal for quantum memories}, J. Phys. A: Math. Theor. 40 (2007), 6451--6467.
+\bibitem{AFH09} R. Alicki, M. Fannes and M. Horodecki, \emph{On thermalization in Kitaev's 2D model}, J. Phys. A: Math. Theor. 42 (2009), 065303.
+\bibitem{BHNV} A. Bols, M. Hamdan, P. Naaijkens and S. Vadnerkar, \emph{The category of anyon sectors for non-abelian quantum double models}, Comm. Math. Phys. 407 (2026), article 2. \href{https://arxiv.org/abs/2503.15611}{arXiv:2503.15611}.
+\bibitem{BMD} H. Bombin and M. A. Martin-Delgado, \emph{Family of non-Abelian Kitaev models on a lattice: topological condensation and confinement}, Phys. Rev. B 78 (2008), 115421. \href{https://arxiv.org/abs/0712.0190}{arXiv:0712.0190}.
+\bibitem{BR} O. Bratteli and D. W. Robinson, \emph{Operator algebras and quantum statistical mechanics 2}, second edition, Springer, Berlin, 1997.
+\bibitem{CNN} M. Cha, P. Naaijkens and B. Nachtergaele, \emph{The complete set of infinite volume ground states for Kitaev's abelian quantum double models}, Comm. Math. Phys. 357 (2018), 125--157.
+\bibitem{Chuah} C. Y. Chuah, B. Hungar, K. Kawagoe, D. Penneys, M. Tomba, D. Wallick and S. Wei, \emph{Boundary algebras of the Kitaev quantum double model}, J. Math. Phys. 65 (2024), 102201.
+\bibitem{CuiEtAl} S. X. Cui, D. Ding, X. Han, G. Penington, D. Ranard, B. C. Rayhaun and Z. Shangnan, \emph{Kitaev's quantum double model as an error correcting code}, Quantum 4 (2020), 331.
+\bibitem{DPR} R. Dijkgraaf, V. Pasquier and P. Roche, \emph{Quasi Hopf algebras, group cohomology and orbifold models}, Nuclear Phys. B Proc. Suppl. 18B (1990), 60--72.
+\bibitem{Hamdan} M. Hamdan, \emph{Infinite volume ground states in the non-abelian quantum double model: on anyon excitations in the plane}, PhD thesis, Cardiff University, 2024.
+\bibitem{Has11} M. B. Hastings, \emph{Topological order at nonzero temperature}, Phys. Rev. Lett. 107 (2011), 210501.
+\bibitem{Iqbal} M. Iqbal, N. Tantivasadakarn, R. Verresen, S. L. Campbell, J. M. Dreiling, C. Figgatt, J. P. Gaebler, J. Johansen, M. Mills, S. A. Moses, J. M. Pino, A. Ransford, M. Rowe, P. Siegfried, R. P. Stutz, M. Foss-Feig, A. Vishwanath and H. Dreyer, \emph{Non-Abelian topological order and anyons on a trapped-ion processor}, Nature 626 (2024), 505--511.
+\bibitem{JNPW} C. Jones, P. Naaijkens, D. Penneys and D. Wallick, \emph{Local topological order and boundary algebras}, Forum Math. Sigma 13 (2025), e135.
+\bibitem{Kitaev} A. Yu. Kitaev, \emph{Fault-tolerant quantum computation by anyons}, Ann. Physics 303 (2003), 2--30.
+\bibitem{KLT} A. K\'om\'ar, O. Landon-Cardinal and K. Temme, \emph{Necessity of an energy barrier for self-correction of Abelian quantum doubles}, Phys. Rev. A 93 (2016), 052337.
+\bibitem{Krieger} W. Krieger, \emph{On a dimension for a class of homeomorphism groups}, Math. Ann. 252 (1980), 87--95.
+\bibitem{Kumjian} A. Kumjian, \emph{On $C^*$-diagonals}, Canad. J. Math. 38 (1986), 969--1008.
+\bibitem{Lo} C. F. B. Lo, A. Lyons, D. Gresh, M. Mills, P. E. Siegfried, M. D. Urmey, N. Tantivasadakarn, H. Dreyer, A. Vishwanath, R. Verresen and M. Iqbal, \emph{Universal gates from braiding and fusing anyons on quantum hardware}, Nature 655 (2026), 591--597.
+\bibitem{LPP23} A. Lucia, D. P\'erez-Garc\'ia and A. P\'erez-Hern\'andez, \emph{Thermalization in Kitaev's quantum double models via tensor network techniques}, Forum Math. Sigma 11 (2023), e107.
+\bibitem{LPP25} A. Lucia, D. P\'erez-Garc\'ia and A. P\'erez-Hern\'andez, \emph{Spectral gap bounds for quantum Markov semigroups via correlation decay}, \href{https://arxiv.org/abs/2505.08991}{arXiv:2505.08991} (2025).
+\bibitem{POPtoric} D. Polo Ojito and E. Prodan, \emph{On a $C^*$-diagonal generated by the toric code}, Adv. Oper. Theory 11 (2026), 48.
+\bibitem{POP} D. Polo Ojito and E. Prodan, \emph{The full set of KMS-states for abelian Kitaev models}, \href{https://arxiv.org/abs/2603.27436}{arXiv:2603.27436} (2026).
+\bibitem{Renault} J. Renault, \emph{A groupoid approach to $C^*$-algebras}, Lecture Notes in Math. 793, Springer, Berlin, 1980.
+\bibitem{Refine} Y. Shmalo, \emph{Local refinements of quantum-double checks on the infinite square lattice}, preprint (2026), \href{https://doi.org/10.5281/zenodo.25616628}{doi:10.5281/zenodo.25616628}.
+\bibitem{SV} \c{S}. Str\u{a}til\u{a} and D. Voiculescu, \emph{Representations of AF-algebras and of the group $U(\infty)$}, Lecture Notes in Math. 486, Springer, Berlin, 1975.
+\bibitem{BrainFramework}
+\emph{Brain framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{MathBrainRepo}
+\emph{Math research brain: the method, with worked examples}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24150837}
+\end{thebibliography}
+
+\section*{Table of notation}\label{sec:notation}
+{\small\setlength{\LTpre}{2pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$G$, $\C[G]$ & a finite group and its group algebra & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:G]{page~\pageref*{def:G}}\\\addlinespace[3pt]
+$D(G)$, $a=(C,\pi)$, $c$, $Z(c)$ & Drinfeld double; anyon type, given by a conjugacy class $C$ and an irreducible representation $\pi$ of the centraliser of the chosen element $c$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:anyon]{page~\pageref*{def:anyon}}\\\addlinespace[3pt]
+$d_a$ & quantum dimension of $a$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:anyon]{page~\pageref*{def:anyon}}\\\addlinespace[3pt]
+$h_v$, $h_p$, $f_p$, $J$ & energies of a vertex and a plaquette, the class function giving $h_p$, bound on their spread & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:terms]{page~\pageref*{def:terms}}\\\addlinespace[3pt]
+$B_n$, $H_n$, $\rho_n$ & box, its Hamiltonian, its Gibbs state & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:box]{page~\pageref*{def:box}}\\\addlinespace[3pt]
+$\beta$, $\varphi_\beta$ & inverse temperature, the KMS state & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[thm:unique]{Theorem~\ref*{thm:unique}}\\\addlinespace[3pt]
+$X$, $Y$ & observables, $Y$ supported away from the box of $X$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[thm:unique]{Theorem~\ref*{thm:unique}}\\\addlinespace[3pt]
+$q$, $r$ & $e^{-\beta}$ and the rate built from it & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:qr]{page~\pageref*{def:qr}}\\\addlinespace[3pt]
+$N$, $M$ & numbers of plaquettes and of interior vertices of $B_n$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:qr]{page~\pageref*{def:qr}}\\\addlinespace[3pt]
+$\nu$, $u$, $\delta_1$ & law of a plaquette flux, uniform law on $G$, point mass at $1$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:qr]{page~\pageref*{def:qr}}\\\addlinespace[3pt]
+$Z(k)$ & centraliser of $k$ in $G$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:qr]{page~\pageref*{def:qr}}\\\addlinespace[3pt]
+$\chi_\pi$, $\lambda_n$, $1[\cdot]$ & character of $\pi$, weight of $k$ in the statistics, indicator & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[thm:statistics]{Theorem~\ref*{thm:statistics}}\\\addlinespace[3pt]
+$\epsilon_c$, $\epsilon_\chi$ & signs in the toric code formula & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:toric]{page~\pageref*{def:toric}}\\\addlinespace[3pt]
+$\Z$, $\ell^2(G)$, $|g\rangle$, $\A$ & integers, space on an edge, its basis, quasi-local algebra & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[def:lattice]{page~\pageref*{def:lattice}}\\\addlinespace[3pt]
+$x$, $x_e$, $\gamma x$, $U_\gamma$, $U_v(g)$ & configuration, its value on an edge, gauge transform and gauge operators & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[def:gauge]{page~\pageref*{def:gauge}}\\\addlinespace[3pt]
+$s(e)$, $t(e)$ & initial and final vertex of an edge & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[def:gauge]{page~\pageref*{def:gauge}}\\\addlinespace[3pt]
+$\hol_\ell$, $\partial p$ & holonomy of a path, boundary of a plaquette read counterclockwise & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[def:hol]{page~\pageref*{def:hol}}, \hyperref[def:partial]{\pageref*{def:partial}}\\\addlinespace[3pt]
+$A_v$, $B_p$ & vertex and plaquette projections & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[def:AB]{page~\pageref*{def:AB}}\\\addlinespace[3pt]
+$\alpha_t$, $H_\Lambda$, $\Lambda$ & dynamics, Hamiltonian of a finite region & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[def:alpha]{page~\pageref*{def:alpha}}\\\addlinespace[3pt]
+$\theta$, $f$ & central element of $\C[G]$ defining a charge, class function defining a flux & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[def:charge]{page~\pageref*{def:charge}}\\\addlinespace[3pt]
+$E_n$, $P_n$, $\partial V_n$, $\partial E_n$, $\Int$ & edges, plaquettes, boundary vertices, boundary edges and interior vertices of $B_n$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[def:sets]{page~\pageref*{def:sets}}\\\addlinespace[3pt]
+$\M_n$, $\Tr$, $\norm{\cdot}$ & operators on the edges of $B_n$, trace, operator norm & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[def:sets]{page~\pageref*{def:sets}}\\\addlinespace[3pt]
+$K_n$, $\kappa$, $U_\kappa$, $Q_y$ & boundary gauge group, its elements and operators, projections on boundary values & \hyperref[sec:boxes]{Section~\ref*{sec:boxes}} & \hyperref[def:boundary]{page~\pageref*{def:boundary}}\\\addlinespace[3pt]
+$\Zb_n$, $\Ab_n$ & boundary algebra and its commutant in $\M_n$ & \hyperref[sec:boxes]{Section~\ref*{sec:boxes}} & \hyperref[def:boundary]{page~\pageref*{def:boundary}}\\\addlinespace[3pt]
+$o$, $h_n$, $h(y)$, $\Stab(y)$, $\tau_h$ & corner, boundary holonomy, stabiliser of $y$, conjugating element & \hyperref[sec:boxes]{Section~\ref*{sec:boxes}} & \hyperref[def:corner]{page~\pageref*{def:corner}}\\\addlinespace[3pt]
+$z_a$ & sector projection of total charge $a$ & \hyperref[sec:boxes]{Section~\ref*{sec:boxes}} & \hyperref[eq:za]{(\ref*{eq:za})}\\\addlinespace[3pt]
+$e'$, $e''$, $\mathsf E$ & two edges and the average over the unitaries on them & \hyperref[sec:unique]{Section~\ref*{sec:unique}} & \hyperref[def:E]{page~\pageref*{def:E}}\\\addlinespace[3pt]
+$z_{n,a}$, $\rho_{n,a}$, $t_n$ & sector projection of $B_n$, its Gibbs state, stochastic matrix between boxes & \hyperref[sec:unique]{Section~\ref*{sec:unique}} & \hyperref[def:tn]{page~\pageref*{def:tn}}\\\addlinespace[3pt]
+$H'$, $H''$, $z'$ & split of $H_{n+1}$ and a sector projection of $B_{n+1}$ & \hyperref[sec:unique]{Section~\ref*{sec:unique}} & \hyperref[def:Hpp]{page~\pageref*{def:Hpp}}\\\addlinespace[3pt]
+$w_v$, $W$, $U_g$, $\Phi_n$ & weights of the expansion over gauge transformations, interior gauge operator, plaquette factor & \hyperref[sec:unique]{Section~\ref*{sec:unique}} & \hyperref[def:W]{page~\pageref*{def:W}}\\\addlinespace[3pt]
+$\mu_n$, $\mathbb E_n$ & probability on configurations proportional to $\Phi_n$, its expectation & \hyperref[sec:unique]{Section~\ref*{sec:unique}} & \hyperref[def:mun]{page~\pageref*{def:mun}}\\\addlinespace[3pt]
+$\varphi'$, $n'$ & second or perturbed state, outer box of the contraction & \hyperref[sec:unique]{Section~\ref*{sec:unique}} & \hyperref[def:phiprime]{page~\pageref*{def:phiprime}}\\\addlinespace[3pt]
+$g$, $w$, $w_0$ & interior gauge transformation and its weights for Kitaev's Hamiltonian & \hyperref[sec:gibbs]{Section~\ref*{sec:gibbs}} & \hyperref[def:gibbs]{page~\pageref*{def:gibbs}}, \hyperref[def:w0]{\pageref*{def:w0}}\\\addlinespace[3pt]
+$B_0$, $h_0$, $\mu_0$, $\bar f$ & conventions for the origin, mean of $f$ over $G$ & \hyperref[sec:gibbs]{Section~\ref*{sec:gibbs}} & \hyperref[def:mu]{page~\pageref*{def:mu}}\\\addlinespace[3pt]
+$\xi_1,\dots,\xi_N$ & holonomies of the loops around the plaquettes & \hyperref[sec:gibbs]{Section~\ref*{sec:gibbs}} & \hyperref[def:xi]{page~\pageref*{def:xi}}\\\addlinespace[3pt]
+$f_n$ & multiplication operator by $f(h_n)$ & \hyperref[sec:gibbs]{Section~\ref*{sec:gibbs}} & \hyperref[def:fn]{page~\pageref*{def:fn}}\\\addlinespace[3pt]
+$R$, $d_R$, $\chi_R$, $e_R(v)$ & irreducible representation of $G$, its dimension and character, charge projection & \hyperref[sec:experiment]{Section~\ref*{sec:experiment}} & \hyperref[def:eR]{page~\pageref*{def:eR}}\\\addlinespace[3pt]
+$A$ (in $r^A$) & number of plaquettes of a rectangle & \hyperref[sec:experiment]{Section~\ref*{sec:experiment}} & \hyperref[def:A]{page~\pageref*{def:A}}\\\addlinespace[3pt]
+$A$, \dots, $H$ & the eight anyon types of $S_3$ & \hyperref[sec:experiment]{Section~\ref*{sec:experiment}} & \hyperref[def:S3]{page~\pageref*{def:S3}}\\\addlinespace[3pt]
+$\lambda$, $\nu_2$, $\nu_3$, $s_i$, $T_i$, $\omega$ & abbreviations of Table~\ref{tab:s3}; $\omega=e^{2\pi i/3}$ & \hyperref[sec:experiment]{Section~\ref*{sec:experiment}} & \hyperref[def:S3]{page~\pageref*{def:S3}}\\\addlinespace[3pt]
+$\D$ & the diagonal of $\A$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[thm:diagonal]{Theorem~\ref*{thm:diagonal}}\\\addlinespace[3pt]
+$c$ (cocycle) & change in the number of violated constraints & \hyperref[sec:diagonal]{Section~\ref*{sec:diagonal}} & \hyperref[def:cocycle]{page~\pageref*{def:cocycle}}\\\addlinespace[3pt]
+$\varepsilon$, $V$ & size and form of a perturbation in an open problem & \hyperref[sec:open]{Section~\ref*{sec:open}} & \hyperref[def:V]{page~\pageref*{def:V}}\\\addlinespace[3pt]
+$K_n$-orbits, $\Stab(y)\cong Z(h(y))$ & crossed product structure used for the central projections & \hyperref[sec:proofs]{Appendix~\ref*{sec:proofs}} & \hyperref[def:crossed]{page~\pageref*{def:crossed}}\\\addlinespace[3pt]
+$\sigma$ (density matrix), $H$ & density matrix of a state on a sector, and $H_nz_a$ & \hyperref[sec:proofs]{Appendix~\ref*{sec:proofs}} & \hyperref[def:sigmaden]{page~\pageref*{def:sigmaden}}\\\addlinespace[3pt]
+$\Omega$, $\mu_\Omega$, $p$, $\sigma$, $\sigma'$, $\eta$, $v_0$ & discs of plaquettes and the data of one growth step & \hyperref[sec:proofs]{Appendix~\ref*{sec:proofs}} & \hyperref[def:Omega]{page~\pageref*{def:Omega}}\\\addlinespace[3pt]
+$v_1$, $\zeta$, $\xi$ & end point, path and loop which add one holonomy generator & \hyperref[sec:proofs]{Appendix~\ref*{sec:proofs}} & \hyperref[def:xiloop]{page~\pageref*{def:xiloop}}\\\addlinespace[3pt]
+$\gamma$, $O$, $x_{\mathrm{in}}$, $x_{\mathrm{out}}$, $U_\eta$, $K$, $\Phi$ & objects in the bound for the terms with $\kappa\ne1$ & \hyperref[sec:proofs]{Appendix~\ref*{sec:proofs}} & \hyperref[def:O]{page~\pageref*{def:O}}\\\addlinespace[3pt]
+$k$, $r'$ & value $\kappa_o$ and the parameter of the conditioned flux law & \hyperref[sec:proofs]{Appendix~\ref*{sec:proofs}} & \hyperref[def:rprime]{page~\pageref*{def:rprime}}\\\addlinespace[3pt]
+$F$, $v_i$, $R_i$ & product of flux functions, vertices and representations & \hyperref[sec:proofs]{Appendix~\ref*{sec:proofs}} & \hyperref[def:F]{page~\pageref*{def:F}}\\\addlinespace[3pt]
+$D_n$, $E'_n$, $v$, $k_i$, $m_i$, $L$ & increasing masas, their building blocks, a partial isometry, dimensions in one summand & \hyperref[sec:proofs]{Appendix~\ref*{sec:proofs}} & \hyperref[def:D]{page~\pageref*{def:D}}\\\addlinespace[3pt]
+\end{longtable}}
+\end{document}

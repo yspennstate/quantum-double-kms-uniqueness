@@ -1,0 +1,37 @@
+nonzero entries 139968
+orthogonal idempotents, max err 1.4e-15
+sum to identity, max err 1.4e-15
+commutation, max err 5.0e-16
+  beta 0.0 |C|=1 dim=1  value 0.02777778  formula 0.02777778
+  beta 0.0 |C|=1 dim=1  value 0.02777778  formula 0.02777778
+  beta 0.0 |C|=1 dim=2  value 0.11111111  formula 0.11111111
+  beta 0.0 |C|=3 dim=1  value 0.25000000  formula 0.25000000
+  beta 0.0 |C|=3 dim=1  value 0.25000000  formula 0.25000000
+  beta 0.0 |C|=2 dim=1  value 0.11111111  formula 0.11111111
+  beta 0.0 |C|=2 dim=1  value 0.11111111  formula 0.11111111
+  beta 0.0 |C|=2 dim=1  value 0.11111111  formula 0.11111111
+beta 0.0 r 0.0000: sum of weights 1.000000000000, max error kappa=1 0.0e+00, closed formula 2.8e-17
+beta 0.3 r 0.0551: sum of weights 1.000000000000, max error kappa=1 0.0e+00, closed formula 2.8e-17
+beta 0.7 r 0.1445: sum of weights 1.000000000000, max error kappa=1 2.8e-17, closed formula 5.6e-17
+  beta 1.0 |C|=1 dim=1  value 0.04234384  formula 0.04234384
+  beta 1.0 |C|=1 dim=1  value 0.02867025  formula 0.02867025
+  beta 1.0 |C|=1 dim=2  value 0.10484734  formula 0.10484734
+  beta 1.0 |C|=3 dim=1  value 0.26406739  formula 0.26406739
+  beta 1.0 |C|=3 dim=1  value 0.23041576  formula 0.23041576
+  beta 1.0 |C|=2 dim=1  value 0.13139720  formula 0.13139720
+  beta 1.0 |C|=2 dim=1  value 0.09912912  formula 0.09912912
+  beta 1.0 |C|=2 dim=1  value 0.09912912  formula 0.09912912
+beta 1.0 r 0.2226: sum of weights 1.000000000000, max error kappa=1 5.6e-17, closed formula 5.6e-17
+beta 1.5 r 0.3672: sum of weights 1.000000000000, max error kappa=1 2.8e-17, closed formula 5.6e-17
+beta 2.0 r 0.5157: sum of weights 1.000000000000, max error kappa=1 1.1e-16, closed formula 1.1e-16
+beta 3.0 r 0.7608: sum of weights 1.000000000000, max error kappa=1 0.0e+00, closed formula 1.7e-16
+  beta 4.0 |C|=1 dim=1  value 0.70581235  formula 0.70581235
+  beta 4.0 |C|=1 dim=1  value 0.01367973  formula 0.01367973
+  beta 4.0 |C|=1 dim=2  value 0.05331022  formula 0.05331022
+  beta 4.0 |C|=3 dim=1  value 0.12515416  formula 0.12515416
+  beta 4.0 |C|=3 dim=1  value 0.01116446  formula 0.01116446
+  beta 4.0 |C|=2 dim=1  value 0.08189425  formula 0.08189425
+  beta 4.0 |C|=2 dim=1  value 0.00449242  formula 0.00449242
+  beta 4.0 |C|=2 dim=1  value 0.00449242  formula 0.00449242
+beta 4.0 r 0.8993: sum of weights 1.000000000000, max error kappa=1 1.1e-16, closed formula 2.2e-16
+all checks passed

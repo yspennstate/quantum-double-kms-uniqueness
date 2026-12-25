@@ -1,0 +1,625 @@
+{
+  "labels": {
+    "def:A": [
+      "6.2",
+      "8",
+      "section*.29"
+    ],
+    "def:AB": [
+      "2",
+      "4",
+      "section*.11"
+    ],
+    "def:D": [
+      "A.7",
+      "14",
+      "section*.44"
+    ],
+    "def:E": [
+      "4",
+      "5",
+      "section*.17"
+    ],
+    "def:F": [
+      "A.6",
+      "14",
+      "section*.43"
+    ],
+    "def:G": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:Hpp": [
+      "4",
+      "5",
+      "section*.19"
+    ],
+    "def:O": [
+      "A.5",
+      "12",
+      "section*.41"
+    ],
+    "def:Omega": [
+      "A.3",
+      "12",
+      "section*.39"
+    ],
+    "def:S3": [
+      "6.3",
+      "8",
+      "section*.30"
+    ],
+    "def:V": [
+      "{{3.}}",
+      "10",
+      "section*.32"
+    ],
+    "def:W": [
+      "4",
+      "6",
+      "section*.20"
+    ],
+    "def:alpha": [
+      "2",
+      "4",
+      "section*.12"
+    ],
+    "def:anyon": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:boundary": [
+      "3",
+      "4",
+      "section*.15"
+    ],
+    "def:box": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "def:charge": [
+      "2",
+      "4",
+      "section*.13"
+    ],
+    "def:cocycle": [
+      "7",
+      "8",
+      "section*.31"
+    ],
+    "def:corner": [
+      "3",
+      "4",
+      "section*.16"
+    ],
+    "def:crossed": [
+      "A.2",
+      "11",
+      "section*.37"
+    ],
+    "def:eR": [
+      "6.1",
+      "8",
+      "section*.28"
+    ],
+    "def:fn": [
+      "5.2",
+      "7",
+      "section*.27"
+    ],
+    "def:gauge": [
+      "2",
+      "3",
+      "section*.8"
+    ],
+    "def:gibbs": [
+      "5",
+      "7",
+      "section*.23"
+    ],
+    "def:hol": [
+      "2",
+      "4",
+      "section*.9"
+    ],
+    "def:lattice": [
+      "2",
+      "3",
+      "section*.7"
+    ],
+    "def:mu": [
+      "5",
+      "7",
+      "section*.25"
+    ],
+    "def:mun": [
+      "4",
+      "6",
+      "section*.21"
+    ],
+    "def:partial": [
+      "2",
+      "4",
+      "section*.10"
+    ],
+    "def:phiprime": [
+      "4",
+      "6",
+      "section*.22"
+    ],
+    "def:qr": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "def:rprime": [
+      "A.6",
+      "13",
+      "section*.42"
+    ],
+    "def:sets": [
+      "2",
+      "4",
+      "section*.14"
+    ],
+    "def:sigmaden": [
+      "A.2",
+      "11",
+      "section*.38"
+    ],
+    "def:terms": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "def:tn": [
+      "4",
+      "5",
+      "section*.18"
+    ],
+    "def:toric": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "def:w0": [
+      "5",
+      "7",
+      "section*.24"
+    ],
+    "def:xi": [
+      "5.1",
+      "7",
+      "section*.26"
+    ],
+    "def:xiloop": [
+      "A.3",
+      "12",
+      "section*.40"
+    ],
+    "eq:za": [
+      "3.1",
+      "5",
+      "equation.3.1"
+    ],
+    "sec:boxes": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:diagonal": [
+      "7",
+      "8",
+      "section.7"
+    ],
+    "sec:experiment": [
+      "6",
+      "7",
+      "section.6"
+    ],
+    "sec:gibbs": [
+      "5",
+      "7",
+      "section.5"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:model": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:open": [
+      "8",
+      "10",
+      "section.8"
+    ],
+    "sec:proofs": [
+      "A",
+      "11",
+      "appendix.A"
+    ],
+    "sec:unique": [
+      "4",
+      "5",
+      "section.4"
+    ],
+    "thm:diagonal": [
+      "1.4",
+      "3",
+      "theorem.1.4"
+    ],
+    "thm:statistics": [
+      "1.2",
+      "2",
+      "theorem.1.2"
+    ],
+    "thm:unique": [
+      "1.1",
+      "2",
+      "theorem.1.1"
+    ]
+  },
+  "pdf": "44d628ff1fe01a71adc52783b485a4a9ce0b97b6ebb8ef11168019d7f0dd9acb",
+  "review": {
+    "items": {
+      "64:U@sec:model": {
+        "reason": "gauge operator introduced here and listed in this row",
+        "row": 15
+      },
+      "64:\\Omega'@sec:proofs": {
+        "reason": "enlarged disc of plaquettes obtained from the disc of this row",
+        "row": 46
+      },
+      "64:\\varphi@sec:boxes": {
+        "reason": "arbitrary state named and bound within the statement using it",
+        "row": 0
+      },
+      "64:\\varphi@sec:proofs": {
+        "reason": "arbitrary state named and bound within the statement using it",
+        "row": 0
+      },
+      "64:\\varphi@sec:unique": {
+        "reason": "arbitrary state named and bound within the statement using it",
+        "row": 0
+      },
+      "64:n@sec:boxes": {
+        "reason": "plain box index bound within the statement that uses it",
+        "row": 0
+      },
+      "64:n@sec:unique": {
+        "reason": "plain box index bound within the statement that uses it",
+        "row": 0
+      },
+      "65:\\hol": {
+        "reason": "operator name for the holonomy defined in this row",
+        "row": 17
+      },
+      "66:D_1@sec:proofs": {
+        "reason": "members of the increasing family of abelian subalgebras of this row",
+        "row": 51
+      },
+      "66:D_{n+1}@sec:proofs": {
+        "reason": "members of the increasing family of abelian subalgebras of this row",
+        "row": 51
+      },
+      "66:H_{n+1}@sec:unique": {
+        "reason": "Hamiltonian of the next box, split into the two parts here",
+        "row": 29
+      },
+      "66:e^{-\\betah_v}@sec:unique": {
+        "reason": "exponential of a vertex term expanded into gauge weights",
+        "row": 30
+      },
+      "70:B": {
+        "reason": "one of the eight anyon types named by letter in this row",
+        "row": 39
+      },
+      "70:B_m": {
+        "reason": "smaller box of the same family of boxes as this row",
+        "row": 5
+      },
+      "70:D_j": {
+        "reason": "members of the increasing family of abelian subalgebras of this row",
+        "row": 51
+      },
+      "70:E": {
+        "reason": "one of the eight anyon types named by letter in this row",
+        "row": 39
+      },
+      "70:E_m": {
+        "reason": "configurations on the edge sets of the box listed in this row",
+        "row": 21
+      },
+      "70:G^\\Int": {
+        "reason": "configurations on the edge sets of the box listed in this row",
+        "row": 21
+      },
+      "70:G^{E_n}": {
+        "reason": "configurations on the edge sets of the box listed in this row",
+        "row": 21
+      },
+      "70:G^{\\partialE_n}": {
+        "reason": "configurations on the edge sets of the box listed in this row",
+        "row": 21
+      },
+      "70:P_1": {
+        "reason": "positive parts and imaginary unit in a standard decomposition of operators",
+        "row": 0
+      },
+      "70:P_{n+1}": {
+        "reason": "configurations on the edge sets of the box listed in this row",
+        "row": 21
+      },
+      "70:Q": {
+        "reason": "arbitrary projection used once in an elementary exponential identity",
+        "row": 0
+      },
+      "70:S": {
+        "reason": "arbitrary operators of the boundary commutant, bound within their sentence",
+        "row": 0
+      },
+      "70:S_3": {
+        "reason": "the symmetric group on three letters whose anyon types this row lists",
+        "row": 39
+      },
+      "70:T": {
+        "reason": "arbitrary operators of the boundary commutant, bound within their sentence",
+        "row": 0
+      },
+      "70:T_1": {
+        "reason": "abbreviations of the probability table, listed together in this row",
+        "row": 40
+      },
+      "70:T_2": {
+        "reason": "abbreviations of the probability table, listed together in this row",
+        "row": 40
+      },
+      "70:T_3": {
+        "reason": "abbreviations of the probability table, listed together in this row",
+        "row": 40
+      },
+      "70:V_{n+1}": {
+        "reason": "configurations on the edge sets of the box listed in this row",
+        "row": 21
+      },
+      "70:\\Ab_1": {
+        "reason": "boundary commutant of this row taken at another box size",
+        "row": 24
+      },
+      "70:\\Ab_k": {
+        "reason": "boundary commutant of this row taken at another box size",
+        "row": 24
+      },
+      "70:\\Ab_{n+1}": {
+        "reason": "boundary commutant of this row taken at another box size",
+        "row": 24
+      },
+      "70:\\M_m": {
+        "reason": "algebra of operators of this row for another box size",
+        "row": 22
+      },
+      "70:\\M_{n+1}": {
+        "reason": "algebra of operators of this row for another box size",
+        "row": 22
+      },
+      "70:\\alpha_{i\\beta}": {
+        "reason": "analytically continued or exponentiated form of the dynamics of this row",
+        "row": 19
+      },
+      "70:\\chi": {
+        "reason": "character labelling the toric code anyon in the sign formula",
+        "row": 13
+      },
+      "70:\\gamma^{-1}": {
+        "reason": "inverse, edge value or power built from the objects of this row",
+        "row": 48
+      },
+      "70:\\gamma_{s(e)}": {
+        "reason": "inverse, edge value or power built from the objects of this row",
+        "row": 48
+      },
+      "70:\\gamma_{t(e)}": {
+        "reason": "value of the gauge transformed configuration on an edge",
+        "row": 15
+      },
+      "70:\\hol_\\partialp": {
+        "reason": "holonomy around the plaquette boundary, both notations in this row",
+        "row": 17
+      },
+      "70:\\hol_{\\partial\\Omega'}": {
+        "reason": "boundary holonomy of the discs of plaquettes of this row",
+        "row": 46
+      },
+      "70:\\hol_{\\partial\\Omega}": {
+        "reason": "boundary holonomy of the discs of plaquettes of this row",
+        "row": 46
+      },
+      "70:\\kappa_o": {
+        "reason": "the value of the boundary gauge element at the corner",
+        "row": 49
+      },
+      "70:\\kappa_v": {
+        "reason": "value at one vertex, or inverse, of the boundary gauge element",
+        "row": 23
+      },
+      "70:\\mu_m": {
+        "reason": "the probability of this row taken on the smaller box",
+        "row": 31
+      },
+      "70:\\rho_m": {
+        "reason": "Gibbs state of this row taken on the smaller box",
+        "row": 5
+      },
+      "70:a'": {
+        "reason": "second anyon type, same kind of label as in this row",
+        "row": 2
+      },
+      "70:d": {
+        "reason": "generic element of the diagonal algebra, bound within its sentence",
+        "row": 0
+      },
+      "70:d_a^2": {
+        "reason": "square of the quantum dimension listed in this row",
+        "row": 3
+      },
+      "70:e^\\betaH": {
+        "reason": "exponentials of the sector Hamiltonian that this row defines",
+        "row": 45
+      },
+      "70:e^{-6\\betaJ}": {
+        "reason": "exponential of the energy bound listed in this row",
+        "row": 4
+      },
+      "70:e^{-\\betaH'}": {
+        "reason": "exponentials of the split Hamiltonian terms listed in this row",
+        "row": 29
+      },
+      "70:e^{-\\betaH_n}": {
+        "reason": "powers, inverses and indices built from the box Hamiltonian of this row",
+        "row": 5
+      },
+      "70:e^{-\\betaH}": {
+        "reason": "exponentials of the sector Hamiltonian that this row defines",
+        "row": 45
+      },
+      "70:e^{-\\beta}": {
+        "reason": "exponential and powers of the rate quantities in this row",
+        "row": 8
+      },
+      "70:e^{-itH_n}": {
+        "reason": "analytically continued or exponentiated form of the dynamics of this row",
+        "row": 19
+      },
+      "70:e^{2\\pii/3}": {
+        "reason": "the root of unity defined in the abbreviations of this row",
+        "row": 40
+      },
+      "70:e^{6\\betaJ}": {
+        "reason": "exponential of the energy bound listed in this row",
+        "row": 4
+      },
+      "70:e^{itH_n}": {
+        "reason": "analytically continued or exponentiated form of the dynamics of this row",
+        "row": 19
+      },
+      "70:e_1": {
+        "reason": "edges of the path whose holonomy this row defines",
+        "row": 17
+      },
+      "70:e_{R_i}": {
+        "reason": "charge projections of this row attached to chosen vertices",
+        "row": 37
+      },
+      "70:f_m": {
+        "reason": "multiplication operator of this row on the smaller box",
+        "row": 36
+      },
+      "70:g^{-1}": {
+        "reason": "value, inverse or edge endpoint value of the interior gauge transformation",
+        "row": 33
+      },
+      "70:g_v": {
+        "reason": "value, inverse or edge endpoint value of the interior gauge transformation",
+        "row": 33
+      },
+      "70:g_{s(e)}": {
+        "reason": "value, inverse or edge endpoint value of the interior gauge transformation",
+        "row": 33
+      },
+      "70:g_{t(e)}": {
+        "reason": "value, inverse or edge endpoint value of the interior gauge transformation",
+        "row": 33
+      },
+      "70:i": {
+        "reason": "positive parts and imaginary unit in a standard decomposition of operators",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "integer summation index in the sentence where it occurs",
+        "row": 0
+      },
+      "70:k^{-1}": {
+        "reason": "inverse of the group element whose statistical weight this row gives",
+        "row": 12
+      },
+      "70:m": {
+        "reason": "plain integer index for a smaller box, stated where used",
+        "row": 0
+      },
+      "70:m^2": {
+        "reason": "ordinary square of the box index, nothing new is named",
+        "row": 0
+      },
+      "70:n^2": {
+        "reason": "ordinary square of the box index, nothing new is named",
+        "row": 0
+      },
+      "70:r'^N": {
+        "reason": "power of the conditioned flux parameter listed in this row",
+        "row": 49
+      },
+      "70:r^M": {
+        "reason": "exponential and powers of the rate quantities in this row",
+        "row": 8
+      },
+      "70:r^N": {
+        "reason": "exponential and powers of the rate quantities in this row",
+        "row": 8
+      },
+      "70:r^{4(n^2-m^2)}": {
+        "reason": "exponential and powers of the rate quantities in this row",
+        "row": 8
+      },
+      "70:r^{|O|}": {
+        "reason": "inverse, edge value or power built from the objects of this row",
+        "row": 48
+      },
+      "70:s_1": {
+        "reason": "abbreviations of the probability table, listed together in this row",
+        "row": 40
+      },
+      "70:s_2": {
+        "reason": "abbreviations of the probability table, listed together in this row",
+        "row": 40
+      },
+      "70:s_3": {
+        "reason": "abbreviations of the probability table, listed together in this row",
+        "row": 40
+      },
+      "70:w_m": {
+        "reason": "interior gauge weights of this row on the smaller box",
+        "row": 33
+      },
+      "70:x'": {
+        "reason": "inverse or second copy of the edge and configuration values of this row",
+        "row": 15
+      },
+      "70:x_e^{-1}": {
+        "reason": "inverse or second copy of the edge and configuration values of this row",
+        "row": 15
+      },
+      "70:x_{e''}": {
+        "reason": "inverse or second copy of the edge and configuration values of this row",
+        "row": 15
+      },
+      "70:z_{n',a}": {
+        "reason": "sector projection of this row for another box or type",
+        "row": 28
+      },
+      "70:z_{n+1,a'}": {
+        "reason": "sector projection of this row for another box or type",
+        "row": 28
+      }
+    },
+    "source": "a06ded878efd966e3fc8d2795ef0f9f0d412da189720339901e1e5b80279dca8"
+  },
+  "source": "a06ded878efd966e3fc8d2795ef0f9f0d412da189720339901e1e5b80279dca8",
+  "version": "1.0"
+}
